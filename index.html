@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch - Precision Time Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Background with overlay -->
+        <div class="background"></div>
+        <div class="overlay"></div>
+        
+        <!-- Animated circles -->
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="title">Stopwatch</h1>
+                <p class="subtitle">Precision Time Tracking</p>
+            </div>
+
+            <!-- Main stopwatch card -->
+            <div class="glass-card main-card">
+                <!-- Time Display -->
+                <div class="time-display">
+                    <div class="time-group">
+                        <span class="time-digit" id="minutes">00</span>
+                        <span class="time-label">m</span>
+                    </div>
+                    <span class="time-separator">:</span>
+                    <div class="time-group">
+                        <span class="time-digit" id="seconds">00</span>
+                        <span class="time-label">s</span>
+                    </div>
+                    <span class="time-separator">:</span>
+                    <div class="time-group">
+                        <span class="time-digit time-digit-small" id="milliseconds">00</span>
+                        <span class="time-label">ms</span>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-start">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Start
+                    </button>
+
+                    <button id="pauseBtn" class="btn btn-pause" style="display: none;">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        Pause
+                    </button>
+
+                    <button id="lapBtn" class="btn btn-lap" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" y1="22" x2="4" y2="15"></line>
+                        </svg>
+                        Lap
+                    </button>
+
+                    <button id="resetBtn" class="btn btn-reset" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lap Times -->
+            <div id="lapTimesCard" class="glass-card lap-card" style="display: none;">
+                <h2 class="lap-title">
+                    <svg class="lap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    Lap Times
+                </h2>
+                <div id="lapList" class="lap-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
